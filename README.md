@@ -12,6 +12,6 @@ The preview is public, with noindex metadata. It is not a private or authenticat
 
 ## Current preview revision
 
-- Homepage and About redesign.
-- LRS Analytics and AI-assisted lifecycle use the existing ProjectCard template, with thumbnails and case study links.
-- Source revision: `9d37d59d25e6bb588a649c7ccadca05c81ec45ab` (development branch, not production).
+- Simplified editorial links, consistent fact typography, and quieter About and project cards.
+- Sourced client workforce context and distinction from actual application usage.
+- Source revision: `be9897f377db4cbe984b00e48142090cd29dcc84` (development branch, not production).
