@@ -9,3 +9,9 @@ In Settings â†’ Pages, choose **GitHub Actions** as Source. Then open Actions â†
 Preview: https://dgutensohn03.github.io/dg-portfolio-preview/
 
 The preview is public, with noindex metadata. It is not a private or authenticated environment.
+
+## Current preview revision
+
+- Responsive editorial homepage and About section.
+- Source revision: `c2a6131142b0e1f782fb7085a4b39cb5b2be1ac5` (development branch, not production).
+- Build includes new homepage, navigation and mobile layout regression checks.
