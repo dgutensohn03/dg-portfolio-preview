@@ -1,0 +1,78 @@
+name: Build and deploy portfolio preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-preview
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout portfolio development branch
+        uses: actions/checkout@v5
+        with:
+          repository: dgutensohn03/dg-portfolio
+          ref: portfolio/professional-positioning
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Adapt preview paths in temporary checkout
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          files = [Path('next.config.ts'), Path('scripts/check-portfolio-browser.cjs')]
+          files += [p for p in Path('src').rglob('*') if p.is_file() and p.suffix in {'.ts', '.tsx', '.js', '.jsx', '.css', '.json', '.md', '.mdx'}]
+          for p in files:
+              if not p.is_file():
+                  continue
+              original = p.read_text(encoding='utf-8')
+              # Keep links to the original GitHub source repository intact.
+              updated = re.sub(r'(?<!github\.com/dgutensohn03/)dg-portfolio(?!-preview)', 'dg-portfolio-preview', original)
+              if p == Path('src/app/layout.tsx'):
+                  updated = updated.replace('export const metadata: Metadata = {', 'export const metadata: Metadata = {\n  robots: { index: false, follow: false },')
+                  updated = updated.replace('title: "Daniel Gutensohn', 'title: "Preview | Daniel Gutensohn', 1)
+              if original != updated:
+                  p.write_text(updated, encoding='utf-8')
+          PY
+      - run: npm ci
+      - run: npm run build
+      - name: Verify static export
+        run: python3 scripts/check-portfolio-export.py
+      - name: Verify desktop and mobile interactions
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-browser" --no-save playwright@1.55.0
+          "$RUNNER_TEMP/portfolio-browser/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/portfolio-site"
+          ln -s "$GITHUB_WORKSPACE/out" "$RUNNER_TEMP/portfolio-site/dg-portfolio-preview"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/portfolio-site" > "$RUNNER_TEMP/portfolio-site.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/dg-portfolio-preview/ >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/portfolio-browser/node_modules" node scripts/check-portfolio-browser.cjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy preview
+        id: deployment
+        uses: actions/deploy-pages@v4
