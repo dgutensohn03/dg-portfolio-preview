@@ -13,5 +13,5 @@ The preview is public, with noindex metadata. It is not a private or authenticat
 ## Current preview revision
 
 - Simplified editorial links, consistent fact typography, and quieter About and project cards.
-- Sourced client workforce context and distinction from actual application usage.
-- Source revision: `be9897f377db4cbe984b00e48142090cd29dcc84` (development branch, not production).
+- Enterprise workforce context, with global clients replacing the developer headcount in the homepage facts.
+- Source revision: `b8d8d870e8e4301909675a0bea32116c09b8d7b1` (development branch, not production).
