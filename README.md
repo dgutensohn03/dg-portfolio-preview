@@ -12,6 +12,6 @@ The preview is public, with noindex metadata. It is not a private or authenticat
 
 ## Current preview revision
 
-- Simplified editorial links, consistent fact typography, and quieter About and project cards.
-- Enterprise workforce context, with global clients replacing the developer headcount in the homepage facts.
-- Source revision: `b8d8d870e8e4301909675a0bea32116c09b8d7b1` (development branch, not production).
+- Shared compact neutral button system with quiet utility links and consistent 44px targets.
+- Homepage, About, projects, project popups, Learn and Experience action styles aligned.
+- Source revision: `c24fdeefad56f7af40a58f9ccaf2c83592eec6ef` (development branch, not production).
