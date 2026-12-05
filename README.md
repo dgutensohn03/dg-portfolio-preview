@@ -12,6 +12,6 @@ The preview is public, with noindex metadata. It is not a private or authenticat
 
 ## Current preview revision
 
-- Responsive editorial homepage and About section.
-- Source revision: `c2a6131142b0e1f782fb7085a4b39cb5b2be1ac5` (development branch, not production).
-- Build includes new homepage, navigation and mobile layout regression checks.
+- Homepage and About redesign.
+- LRS Analytics and AI-assisted lifecycle use the existing ProjectCard template, with thumbnails and case study links.
+- Source revision: `9d37d59d25e6bb588a649c7ccadca05c81ec45ab` (development branch, not production).
